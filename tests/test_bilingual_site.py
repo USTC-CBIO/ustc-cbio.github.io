@@ -10,7 +10,6 @@ PAGES = (
     "team.html",
     "publications.html",
     "news.html",
-    "media.html",
     "media-talk.html",
     "contact.html",
 )
@@ -130,13 +129,33 @@ class EnglishSiteContractTests(unittest.TestCase):
             content = (ROOT / page_name).read_text(encoding="utf-8")
             self.assertIn("assets/cbio-lab-favicon.png", content, page_name)
 
-    def test_media_home_uses_single_featured_video_with_full_cover(self):
-        media = (ROOT / "media.html").read_text(encoding="utf-8")
-        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
-        self.assertIn('class="media-feature-grid media-feature-grid--single"', media)
-        self.assertIn('src="assets/evo2-bilibili-cover.jpg"', media)
-        self.assertIn("object-fit:contain", styles)
-        self.assertNotIn("media-card-label", media)
+    def test_news_and_media_page_includes_all_three_stories(self):
+        news = (ROOT / "news.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<article\b[^>]*>.*?</article>', news, re.DOTALL)
+        self.assertEqual(len(cards), 3)
+        self.assertIn("Painting the Missing Genes", cards[0])
+        self.assertIn('href="https://communities.springernature.com/posts/', cards[0])
+        self.assertIn('id="evo-2"', cards[1])
+        self.assertIn('src="assets/evo2-bilibili-cover.jpg"', cards[1])
+        self.assertIn('href="media-talk.html"', cards[1])
+        self.assertIn('id="lab-update"', cards[2])
+        self.assertIn("CBIO Lab is taking shape", cards[2])
+
+    def test_news_and_media_is_the_single_navigation_entry(self):
+        for page_name in PAGES:
+            content = (ROOT / page_name).read_text(encoding="utf-8")
+            for label in ("Main navigation", "Explore"):
+                navigation = re.search(rf'<nav[^>]*aria-label="{label}"[^>]*>(.*?)</nav>', content, re.DOTALL)
+                self.assertIsNotNone(navigation, page_name)
+                self.assertEqual(navigation.group(1).count('href="news.html">News &amp; Media</a>'), 1, page_name)
+                self.assertNotIn('href="media.html"', navigation.group(1), page_name)
+
+    def test_old_media_url_and_video_back_link_target_the_video_card(self):
+        legacy = (ROOT / "media.html").read_text(encoding="utf-8")
+        detail = (ROOT / "media-talk.html").read_text(encoding="utf-8")
+        self.assertRegex(legacy, r'<meta\s+http-equiv="refresh"\s+content="0;\s*url=news\.html#evo-2">')
+        self.assertIn('href="news.html#evo-2"', legacy)
+        self.assertIn('class="media-back" href="news.html#evo-2"', detail)
 
     def test_media_talk_embeds_the_requested_bilibili_video(self):
         detail = (ROOT / "media-talk.html").read_text(encoding="utf-8")
