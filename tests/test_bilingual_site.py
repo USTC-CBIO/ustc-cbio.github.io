@@ -9,7 +9,6 @@ PAGES = (
     "research.html",
     "team.html",
     "publications.html",
-    "data-code.html",
     "news.html",
     "media.html",
     "media-talk.html",
@@ -80,15 +79,44 @@ class EnglishSiteContractTests(unittest.TestCase):
         self.assertIn(".team-members .team-bubble-row,.team-collaborators .team-bubble-row{grid-template-columns:repeat(3,minmax(0,1fr))}", styles)
         self.assertIn(".person-bubble img{display:block;width:100%;height:100%;object-fit:contain", styles)
 
-    def test_data_code_has_resources_without_paper_buttons(self):
+    def test_publications_link_to_their_own_resources(self):
+        content = (ROOT / "publications.html").read_text(encoding="utf-8")
+        articles = re.findall(r'<article\b[^>]*>(.*?)</article>', content, re.DOTALL)
+        expected = {
+            "s41467-026-76552-x": [
+                ("https://github.com/yyh030806/stPainter", "Code"),
+                ("https://github.com/yyh030806/stPainter/blob/main/download.py", "Data"),
+            ],
+            "2026.04.28.721395v2": [
+                ("https://github.com/yyh030806/DeepSpatial", "Code"),
+                ("https://drive.google.com/drive/folders/11MICO4KmGRDlKfFf6LQ_aZC3mtF9NrNG?usp=sharing", "Data"),
+                ("https://yyh030806.github.io/DeepSpatial/", "Homepage"),
+            ],
+            "2607.04740": [("https://github.com/yyh030806/DriftST", "Code")],
+        }
+        for paper_id, links in expected.items():
+            with self.subTest(paper=paper_id):
+                rows = [article for article in articles if paper_id in article]
+                self.assertEqual(len(rows), 1)
+                resource_links = re.findall(
+                    r'<a\s+href="([^"]+)"[^>]*>(?:(?!</a>).)*?<span>(Code|Data|Homepage)</span>\s*</a>',
+                    rows[0],
+                    re.DOTALL,
+                )
+                self.assertEqual(resource_links, links)
+
+    def test_main_navigation_uses_the_merged_publications_page(self):
+        for page_name in PAGES:
+            content = (ROOT / page_name).read_text(encoding="utf-8")
+            navigation = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', content, re.DOTALL)
+            self.assertIsNotNone(navigation, page_name)
+            self.assertEqual(navigation.group(1).count('href="publications.html"'), 1, page_name)
+            self.assertNotIn('href="data-code.html"', navigation.group(1), page_name)
+
+    def test_old_data_code_url_redirects_to_publications(self):
         content = (ROOT / "data-code.html").read_text(encoding="utf-8")
-        self.assertIn(">Code</span>", content)
-        self.assertIn(">Data</span>", content)
-        self.assertIn(">Homepage</span>", content)
-        self.assertNotIn(">Paper</span>", content)
-        self.assertNotIn("nature.com/articles", content)
-        self.assertNotIn("biorxiv.org/content", content)
-        self.assertNotIn("arxiv.org/abs", content)
+        self.assertRegex(content, r'<meta\s+http-equiv="refresh"\s+content="0;\s*url=publications\.html">')
+        self.assertIn('href="publications.html"', content)
 
     def test_contact_uses_current_yuhang_email(self):
         content = (ROOT / "contact.html").read_text(encoding="utf-8")
