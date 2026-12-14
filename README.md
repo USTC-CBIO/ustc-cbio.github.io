@@ -40,4 +40,6 @@ python3 -B -m unittest discover -s tests
 
 Commit the updated HTML alongside the changed files. A push to `main` triggers
 the [Pages workflow](.github/workflows/pages.yml), which runs the tests and
-packages the public files in `_site/` for deployment.
+packages the public files in `_site/` for deployment. GitHub also builds Pages
+directly from the branch. Keep `_config.yml` in sync with the workflow when
+adding development files so both builds serve the same site.

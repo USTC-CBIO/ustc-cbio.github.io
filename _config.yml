@@ -1,0 +1,5 @@
+# The branch-based Pages build should publish the same site as the Actions artifact.
+exclude:
+  - README.md
+  - tests/
+  - tools/
