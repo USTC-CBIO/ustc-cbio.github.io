@@ -18,7 +18,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid cu
 .skip {position:fixed;left:4%;top:-90px;background:var(--paper);color:var(--ink);z-index:8;padding:12px 22px}
 .skip:focus {top:10px}
 
-/* The mark and the join link stay anchored while the center of the menu folds. */
+/* The logo and language switcher stay anchored while the center of the menu folds. */
 header {
   position:fixed;inset:16px 0 auto;margin:auto;width:min(90%,1510px);z-index:6;
   display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,1.8vw,32px);
@@ -30,10 +30,7 @@ header {
 }
 [data-edition=lab] header:not(.pale) {background:linear-gradient(110deg,#ffffff29,#ffffff03),#100b085c}
 header.pale {color:var(--ink);background:linear-gradient(115deg,#ffffffd8,#ffffff59);box-shadow:0 4px 24px #2018080b,inset 0 0 2px 1px #fffd}
-.brand,.trio {display:flex;align-items:center}
-.trio {gap:0}
-.trio i {height:17px;width:17px;border-radius:50%;background:currentColor}
-.trio i:nth-child(2) {margin-left:-2px;margin-right:3px}
+.brand {display:flex;align-items:center}
 .name {margin-left:15px;font-size:27px;line-height:1;font-weight:710;letter-spacing:-.067em}
 .brand img {width:125px;display:block;filter:brightness(0) invert(.96)}
 .pale .brand img {filter:brightness(0) invert(.075)}
@@ -41,13 +38,10 @@ header.pale {color:var(--ink);background:linear-gradient(115deg,#ffffffd8,#fffff
 .brand .letters {width:92px;display:block;overflow:hidden}
 .letters img {margin-left:-33px}
 header nav {display:flex;align-items:center;justify-content:space-between;flex:1;gap:12px;min-width:0}
-header nav a,.join {font-size:clamp(14px,1.28vw,17px);font-weight:565;letter-spacing:-.014em}
+header nav a {font-size:clamp(14px,1.28vw,17px);font-weight:565;letter-spacing:-.014em}
 header nav a {transition:opacity .25s}
 header nav:has(a:hover) a:not(:hover) {opacity:.64}
 header nav,.name,.letters {transition:opacity .24s .24s,visibility 0s .24s}
-.join {display:grid;place-items:center;flex:none;width:122px;height:36px;border-radius:24px;background:linear-gradient(#faf7f0,#edeae3);color:var(--ink);transition:transform .3s}
-.join:hover {transform:scale(1.045)}
-.pale .join {color:var(--paper);background:radial-gradient(ellipse at 50% 115%,#353535,#111 78%)}
 .toggle {display:none}
 @media(min-width:1051px) and (pointer:fine), (min-width:1051px) and (pointer:none) {
   .folded:not(:hover,:focus-within) {width:380px}
@@ -56,8 +50,6 @@ header nav,.name,.letters {transition:opacity .24s .24s,visibility 0s .24s}
 @media(max-width:1050px) {
   header {gap:0;padding:0 17px 0 21px}
   .name,.letters {display:none!important}
-  .trio i {width:19px;height:19px}
-  .join {font-size:16px}
   .toggle {display:grid;place-items:center;height:44px;width:36px}
   .toggle span,.toggle:before,.toggle:after {content:"";position:absolute;height:2px;width:22px;border-radius:4px;background:currentColor;transition:.25s}
   .toggle:before {transform:translateY(-8px)}
@@ -82,7 +74,7 @@ header nav,.name,.letters {transition:opacity .24s .24s,visibility 0s .24s}
 .scene {background:#3d3528}
 #photo {object-fit:cover;transform-origin:49% 44.8%;max-width:none}
 [data-edition=lab] #photo {filter:saturate(1.5)}
-#field,.sunset,.mission,.gauge,.script p {opacity:0}
+#field,.sunset,.mission,.gauge {opacity:0}
 #points,.shade {pointer-events:none}
 .sunset {background:radial-gradient(ellipse at 70% 40%,#863215,#692616 64%,#451e12)}
 .shade {background:linear-gradient(180deg,#130f0533,transparent 18%,transparent 66%,#19140357),radial-gradient(ellipse 73% 87%,transparent 46%,#10141040)}
@@ -90,10 +82,7 @@ header nav,.name,.letters {transition:opacity .24s .24s,visibility 0s .24s}
 .opening h1 {font-size:clamp(40px,5.02vw,95px);font-weight:645;letter-spacing:-.076em;line-height:1.04;text-shadow:0 2px 14px #160d0860;padding-bottom:9px}
 .discover {font:500 14px/36px var(--mono);letter-spacing:-.065em;min-width:184px;text-shadow:0 1px 6px #110903de}
 .discover:hover {text-decoration:underline;text-underline-offset:4px}
-.script,.gauge,.mission {pointer-events:none}
-.script p {position:absolute;left:4.9%;bottom:7.7%;font-size:clamp(30px,3vw,58px);line-height:1.01;font-weight:570;letter-spacing:-.057em;text-shadow:0 2px 6px #301e1735;max-width:89%}
-.script .central {inset:0;max-width:100%;display:grid;align-content:center;justify-items:center;padding:0 12%;font-size:clamp(36px,4.5vw,80px);text-align:center;text-wrap:balance;text-shadow:0 3px 12px #42140580}
-.script .return {font-size:clamp(38px,4.4vw,78px);line-height:.98}
+.gauge,.mission {pointer-events:none}
 .return em {font-style:normal;color:#f7f3eca6}
 .scene .gauge {inset:20.8% auto auto 6.9%;height:47.3%;width:11px;border-radius:10px;background:linear-gradient(#fff2,#fffa);box-shadow:inset 0 1px 2px #fff6}
 .gauge span {position:absolute;white-space:nowrap;left:-9px;bottom:calc(100% + 12px);font:14px/1 var(--mono);letter-spacing:-.045em}
@@ -117,7 +106,6 @@ header nav,.name,.letters {transition:opacity .24s .24s,visibility 0s .24s}
 .pan figure {position:absolute;left:31%;height:100%;width:38%}
 .specimen,.specimen img {position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
 .specimen {height:70%;top:16%;overflow:hidden}
-.specimen img+img {opacity:0}
 figcaption {position:absolute;left:6%;right:6%;bottom:6%;display:flex;flex-wrap:wrap;justify-content:space-between;font:14px/1 var(--mono);letter-spacing:-.04em}
 figcaption i {position:relative;display:block;width:100%;height:11px;border:1px solid white;border-radius:10px;background:linear-gradient(90deg,#d2390c,#f8de91 48%,#83b5dc,#2669be);margin-top:9px;box-shadow:0 2px 13px #726c5715}
 figcaption i:after {content:'';position:absolute;width:3px;top:1px;bottom:1px;background:white;left:var(--cursor,1%)}
@@ -133,9 +121,6 @@ figcaption i:after {content:'';position:absolute;width:3px;top:1px;bottom:1px;ba
   .opening {padding:0 5% 18px}
   .opening h1 {font-size:clamp(32px,9.72vw,54px);letter-spacing:-.067em}
   .discover {font-size:12px;line-height:27px}
-  .script p {left:6%;font-size:clamp(25px,6.7vw,38px);max-width:87%}
-  .script .central {padding:0 6%;font-size:clamp(30px,8.6vw,46px)}
-  .script .return {font-size:clamp(31px,8vw,40px)}
   .scene .gauge {height:37%;width:9px;top:23%}
   .gauge i {width:5px}
   .gauge span {font-size:12px}
@@ -198,6 +183,5 @@ figcaption i:after {content:'';position:absolute;width:3px;top:1px;bottom:1px;ba
 }
 @media(max-width:360px) {
   header {padding-inline:12px}
-  .join {width:100px}
   .pan figcaption {font-size:11px;left:2%;right:2%}
 }

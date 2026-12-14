@@ -85,7 +85,7 @@ body {font-size:clamp(16px,1.26vw,21px)}
 .record-meta {display:flex;flex-direction:column;gap:6px;color:var(--action)}
 .record-meta time {color:#496772}
 .resource-links {display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin-top:20px}
-.resource-links a {font-weight:580;color:var(--action);padding:6px 0}
+.resource-links a {display:inline-flex;align-items:center;font-weight:580;color:var(--action);padding:6px 0}
 .resource-links a:hover {color:var(--blue)}
 .resource-links span {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 
@@ -170,6 +170,7 @@ body {font-size:clamp(16px,1.26vw,21px)}
   .openings {grid-template-columns:1fr;gap:28px;margin:30px 0}
   .opportunities address a {display:grid;gap:10px;font-size:clamp(18px,5vw,26px);overflow-wrap:anywhere}
   .opportunities address small {font-size:14px}
+  .opportunities address a>span:last-child {display:flex;align-items:center;min-width:0}
 }
 @media(max-height:540px) and (orientation:landscape) {
   .front:not(.talk-front) {min-height:390px}

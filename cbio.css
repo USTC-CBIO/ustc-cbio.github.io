@@ -89,7 +89,16 @@ header nav a[aria-current] {font-weight:665}
 .ending-base {background:#edf5f3}
 .ending-base small span {display:block;font-weight:460;color:#446875}
 .ending-cbio .ending-base {padding-block:26px}
-.ending-cbio .ending-links a {white-space:nowrap}
+.ending-cbio .ending-links a {display:inline-flex;align-items:center;white-space:nowrap}
+
+/* Vector paths keep the arrow in the link color, independent of emoji fonts. */
+.link-arrow {
+  width:1em;height:1em;flex:none;vertical-align:-.13em;margin-inline-start:.25em;
+  fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+  pointer-events:none
+}
+.link-arrow.back {margin-inline:0 .3em}
+
 .ending-col a {letter-spacing:-.05em}
 
 /* The same tissue is shown first as a map, then in its original colours. */
@@ -107,12 +116,15 @@ header nav a[aria-current] {font-weight:665}
   line-height:1.04;letter-spacing:-.058em;
   text-shadow:0 4px 28px #011727a8;font-weight:590;padding:0 0 clamp(30px,6svh,62px);text-wrap:balance
 }
-.home-line {width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+.home-line {width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
   font:500 clamp(13px,1vw,17px)/1.4 var(--mono);letter-spacing:-.035em;color:#f3fffc}
 .intensity {position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
-.home-line .discover {grid-column:2;font:inherit;justify-self:center;min-width:0;text-shadow:none}
-.home-line .discover span {font:400 1.25em/1 Inter,sans-serif;margin-left:6px}
-.view-modes {display:flex;align-items:center;justify-self:end;gap:4px}
+.home-line .discover {
+  display:inline-flex;align-items:center;min-height:42px;min-width:0;white-space:nowrap;
+  font:inherit;letter-spacing:inherit;text-shadow:none
+}
+.home-line .discover .link-arrow {margin-inline-start:.55em}
+.view-modes {display:flex;align-items:center;gap:4px}
 .view-modes button {color:#b6d7e4;min-height:42px;padding:5px 9px;display:inline-flex;align-items:center;gap:8px;letter-spacing:inherit}
 .view-modes button::before {content:"";height:9px;width:9px;border:1px solid currentColor}
 .view-modes button:last-child {padding-right:0}
@@ -180,8 +192,7 @@ figcaption i:after {height:11px;top:-4px;border-radius:6px;width:11px;background
   :root[data-edition=lab] {--travel:800svh}
   .opening {padding:0 6% max(14px,env(safe-area-inset-bottom))}
   .opening h1 {font-size:8.35vw;padding-bottom:clamp(30px,7svh,64px)}
-  .home-line {display:flex;justify-content:space-between;gap:6px;font-size:12px;letter-spacing:-.035em}
-  .home-line .discover {white-space:nowrap}
+  .home-line {gap:6px;font-size:12px}
   .view-modes {gap:0}
   .view-modes button {padding-inline:6px;gap:6px}
   .section-heading {align-items:start;flex-direction:column;gap:15px}

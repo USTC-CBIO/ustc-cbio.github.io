@@ -77,7 +77,15 @@
   for(const choice of choices)choice.addEventListener('click',()=>{
     closeMenu(true);
     if(choice.getAttribute('aria-checked')==='true')return;
+    // Keep the visible Faculty or Updates links clear of the fixed header
+    // when translated paragraphs above them change height.
+    const heading=Array.from(document.querySelectorAll('.section-heading')).find(el=>{
+      const {top,bottom}=el.getBoundingClientRect();
+      return bottom>0 && top<innerHeight;
+    });
+    const top=heading?.getBoundingClientRect().top;
     apply(choice.dataset.lang);
+    if(heading)window.scrollBy(0,heading.getBoundingClientRect().top-top);
     if(!offline&&query){
       const next=new URL(location.href);
       next.searchParams.set('lang',choice.dataset.lang);

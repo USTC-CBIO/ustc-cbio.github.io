@@ -1,0 +1,5 @@
+/.previews/
+/_site/
+__pycache__/
+*.py[co]
+.DS_Store

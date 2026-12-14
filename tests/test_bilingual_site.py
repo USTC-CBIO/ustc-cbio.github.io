@@ -31,6 +31,7 @@ class BilingualSiteTests(unittest.TestCase):
                 self.assertLess(html.index('src="zh.js'), html.index('src="i18n.js'))
 
     def test_local_assets_and_cache_keys(self):
+        referenced = set()
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
             for url in re.findall(r'(?:href|src)="([^"]+)"', html):
@@ -38,10 +39,26 @@ class BilingualSiteTests(unittest.TestCase):
                     continue
                 path, _, version = url.split("#")[0].partition("?v=")
                 asset = ROOT / path
+                referenced.add(asset)
                 with self.subTest(page=name, asset=url):
                     self.assertTrue(asset.is_file())
                     if asset.suffix in (".css", ".js"):
                         self.assertEqual(version, hashlib.sha256(asset.read_bytes()).hexdigest()[:10])
+        for folder in ("assets", "images"):
+            for asset in (ROOT / folder).rglob("*"):
+                if asset.is_file():
+                    self.assertIn(asset, referenced, f"Unreferenced asset: {asset.name}")
+
+    def test_navigation_arrows_are_decorative_vectors(self):
+        for name in (*PAGES, "zh.js"):
+            html = (ROOT / name).read_text(encoding="utf-8")
+            self.assertNotRegex(html, r"[↗←↓]", name)
+            for icon in re.findall(r'<svg class="link-arrow[^"]*"[^>]*>.*?</svg>', html):
+                self.assertIn('aria-hidden="true"', icon, name)
+                self.assertIn("<path ", icon, name)
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('Meet the team<svg class="link-arrow"', home)
+        self.assertIn("stroke:currentColor", (ROOT / "cbio.css").read_text(encoding="utf-8"))
 
     def test_home_opens_with_the_full_name_once(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -70,11 +87,12 @@ class BilingualSiteTests(unittest.TestCase):
                 self.assertIn('aria-expanded="false"', card)
                 self.assertIn(f'aria-describedby="{key}-details"', card)
                 self.assertIn(f'id="{key}-details"', card)
+                self.assertIn('src="assets/avatars/', card)
                 affiliation = ("Peking University Cancer Hospital" if i >= 10
                                else "University of Science and Technology of China")
                 fields = [text.strip() for text in re.split("<[^>]+>", card) if text.strip()]
                 self.assertEqual(fields, [titles[i], affiliation, key.replace("-", " ").title()])
-        self.assertIn('src="images/yuhang-yang.jpg"', team)
+        self.assertIn('src="assets/avatars/yuhang-yang.jpg"', team)
 
     def test_home_faculty_matches_team_and_uses_hover(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -112,7 +130,7 @@ class BilingualSiteTests(unittest.TestCase):
                 rows = [article for article in articles if paper_id in article]
                 self.assertEqual(len(rows), 1)
                 resource_links = re.findall(
-                    r'<a\s+href="([^"]+)"[^>]*>(?:(?!</a>).)*?<span>(Code|Data|Homepage)</span>\s*↗?\s*</a>',
+                    r'<a\s+href="([^"]+)"[^>]*>(?:(?!</a>).)*?<span>(Code|Data|Homepage)</span>\s*<svg class="link-arrow"[^>]*>.*?</svg>\s*</a>',
                     rows[0],
                     re.DOTALL,
                 )
