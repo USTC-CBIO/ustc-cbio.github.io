@@ -1,0 +1,182 @@
+/* Section covers and content layouts for CBIO Lab. */
+:root {
+  --display:clamp(43px,4.2vw,78px);
+  --subhead:clamp(30px,2.8vw,50px);
+  --small:clamp(14px,1.13vw,18px);
+  --max:1480px;
+  --space:clamp(80px,8vw,160px);
+}
+body {font-size:clamp(16px,1.26vw,21px)}
+#content {overflow:clip}
+#entry, #content [id] {scroll-margin-top:96px;outline-offset:4px}
+#content h2 {font-size:var(--display);line-height:1.02;font-weight:575}
+#content h3 {font-size:clamp(22px,1.9vw,32px);line-height:1.1;letter-spacing:-.048em}
+#content a:not(.ending-pill):focus-visible {outline-offset:7px}
+#content a.ending-pill {letter-spacing:-.02em}
+@media(max-width:1050px) {
+  #menu a[aria-current]::after {content:"";display:inline-block;vertical-align:middle;width:8px;height:8px;background:var(--green);border-radius:100%;margin-left:.5em}
+}
+.front {
+  min-height:428px;height:clamp(452px,67svh,850px);overflow:hidden;position:relative;isolation:isolate;
+  display:flex;align-items:flex-start;justify-content:flex-end;flex-direction:column;gap:20px;
+  color:white;background:linear-gradient(118deg,#02263f 14%,#06435e 60%,#035350);
+  padding:110px max(6%,(100% - var(--max))/2) clamp(44px,7svh,108px);
+}
+.front.light {color:var(--ink);background:linear-gradient(119deg,#e4f1f6,#dcf5eb)}
+[data-page=media] .front {background:radial-gradient(ellipse at 78% 46%,#094260,transparent 54%),linear-gradient(120deg,#01192f,#0b2d57 64%,#032a43)}
+.front:not(.light):after {content:"";position:absolute;inset:0;background:linear-gradient(32deg,#011c36bb,transparent 55%);z-index:-1}
+.atmosphere,.campus-view {position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.front h1 {
+  max-width:100%;font-size:min(9vw,15svh,168px);line-height:.96;letter-spacing:-.078em;
+  font-weight:580;margin-left:-.045em;animation:arrive .75s cubic-bezier(.22,.65,.28,1) both
+}
+.aside-note,.byline,.record-meta,#content time,.watch-links {
+  font:500 var(--small)/1.45 var(--mono);letter-spacing:-.035em
+}
+.aside-note {display:flex;align-items:center;gap:8px;text-wrap:balance;line-height:1.35}
+.aside-note:before,.aside-note:after {content:"";width:.6em;height:.6em;flex:none}
+.aside-note:before {background:#5cc2fc}
+.aside-note:after {background:#6de29c;order:-1;border-radius:50%;margin-right:-4px}
+.light .aside-note:before {background:var(--blue)}
+.light .aside-note:after {background:var(--green)}
+@keyframes arrive {from{opacity:.3;transform:translateY(19px)}to{opacity:1;transform:none}}
+
+/* Research */
+.intro {display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;width:min(88%,var(--max));margin:auto;padding:var(--space) 0}
+.intro p {max-width:58ch;line-height:1.5;font-size:clamp(18px,1.65vw,28px);letter-spacing:-.035em;text-wrap:pretty}
+.investigations {margin:auto;width:min(89%,var(--max))}
+.topic {display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:9%;margin-bottom:var(--space)}
+.topic:nth-child(even) .prose {grid-area:1/1;margin-left:7%}
+.lens {isolation:isolate;overflow:hidden;aspect-ratio:1;border-radius:50%;background:#183741;width:100%;max-width:660px}
+.lens img,.lens canvas {display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.26,.72,.26,1)}
+.lens:hover img {transform:scale(1.13)}
+.prose {max-width:42ch}
+#content .prose h2 {font-size:var(--subhead);margin-bottom:18px}
+#content .prose h3 {font-size:clamp(20px,1.79vw,34px);margin-bottom:16px;text-wrap:pretty}
+.prose p+p {margin-top:16px}
+.prose a {margin-top:28px}
+.join-note {padding:var(--space) 6vw;text-align:center;background:linear-gradient(0deg,#d4efea,transparent 95%)}
+.join-note a {margin-top:34px}
+
+/* People */
+.campus-view {object-fit:cover;object-position:56% 33%}
+[data-page=team] .front:after {background:linear-gradient(110deg,#062f409d,transparent 65%),linear-gradient(0deg,#062f40,transparent 60%)}
+.team-statement {
+  color:var(--paper);background:#062f40;padding:clamp(32px,4vw,70px) max(6%,calc((100% - var(--max))/2)) var(--space);
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;align-items:start
+}
+.team-statement h2 {max-width:8em}
+.team-statement p {line-height:1.5;font-size:clamp(18px,1.45vw,25px);text-wrap:pretty;color:#d7eeec}
+.people-directory {padding-top:clamp(64px,7vw,116px)}
+.roster+.roster {margin-top:clamp(70px,8vw,124px)}
+#content .roster h2 {margin-bottom:36px;font-size:var(--subhead)}
+/* Bibliography and resource index */
+.bibliography,.opportunities {margin:0 auto;padding:clamp(46px,5vw,90px) 0 var(--space);width:min(88%,var(--max))}
+.paper-filters {display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:24px;font:500 var(--small)/1.45 var(--mono)}
+.paper-filters button {color:#446772;padding:11px 0;letter-spacing:-.035em}
+.paper-filters [aria-pressed=true],.paper-filters button:hover {color:var(--action);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.readout {clip-path:inset(50%);height:1px;position:absolute;overflow:hidden}
+.paper {border-top:var(--fine);padding:clamp(36px,4.4vw,78px) 0}
+.paper:not([hidden]) {display:grid;grid-template-columns:24% 1fr;gap:5%}
+#content .paper h2 {font-size:clamp(25px,2.5vw,44px);line-height:1.09;letter-spacing:-.053em;text-align:left;text-wrap:pretty}
+.paper p {margin-top:20px;line-height:1.5;color:#44606e}
+.resource-links a,.watch-links a,address a {transition:color .2s}
+.watch-links a:hover,address a:hover {color:var(--action)}
+.record-meta {display:flex;flex-direction:column;gap:6px;color:var(--action)}
+.record-meta time {color:#496772}
+.resource-links {display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.resource-links a {font-weight:580;color:var(--action);padding:6px 0}
+.resource-links a:hover {color:var(--blue)}
+.resource-links span {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+
+/* News and media */
+.feature-story,.screening,.lab-update {position:relative;margin:0 auto var(--space);width:min(88%,1310px)}
+.feature-story,.screening>a,.lab-update {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+.feature-story,[data-page=media] .screening {margin-top:clamp(56px,6vw,124px)}
+.feature-image,.lab-update img {display:block;width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:22px}
+#content .feature-story h2,#content .lab-update h2,#content .screen-title h2 {margin:16px 0;font-size:var(--subhead)}
+.feature-story .byline,.screen-title .byline {color:var(--action);margin-bottom:18px}
+.feature-story .ending-pill,.lab-update a {margin-top:28px}
+.lab-update img {grid-column:1;grid-row:1}
+.screen-title {grid-column:1;grid-row:1}
+.screen-title .ending-pill {margin-top:12px}
+.screening>a:hover .play-icon {transform:scale(1.09)}
+.playback,.video-frame {display:grid;place-items:center;position:relative;width:100%;aspect-ratio:16/9;background:#121414;border-radius:28px;overflow:hidden}
+.playback img,.video-frame iframe {border:0;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.playback:after {content:'';position:absolute;inset:0;background:linear-gradient(125deg,#112c3033,#14222566);transition:opacity .25s}
+.playback:hover:after {opacity:.5}
+.play-icon {display:grid;place-items:center;width:clamp(60px,7vw,118px);aspect-ratio:1;z-index:1;border-radius:50%;background:#111c1cbc;box-shadow:0 0 0 1px #fff9 inset;backdrop-filter:blur(9px);transition:transform .25s}
+.play-icon:before {content:'';width:29%;aspect-ratio:.85;background:var(--paper);margin-left:7%;clip-path:polygon(0 0,100% 50%,0 100%)}
+.playback:hover .play-icon {transform:scale(1.09)}
+.watch-links {display:flex;justify-content:space-between;gap:32px;margin-top:30px;align-items:center}
+.talk-front {text-align:center;align-items:center;justify-content:center;height:auto;min-height:65svh;padding-block:140px max(14svh,108px)}
+.talk-front h1 {font-size:clamp(40px,min(5vw,8svh),86px);letter-spacing:-.065em;max-width:21ch;margin:40px auto 25px;line-height:1}
+.movie {margin-top:-8svh;max-width:1100px}
+
+/* Contact */
+[data-page=contact] .front {background:#042b3d}
+[data-page=contact] .campus-view {object-position:34% 25%}
+[data-page=contact] .front:after {
+  background:linear-gradient(28deg,#032736ef,#032736a6 22%,transparent 52%),linear-gradient(0deg,#022a3c70,transparent 51%)
+}
+/* Keep the entire inscription visible on portrait screens. */
+@media(max-width:1100px) {
+  [data-page=contact] .campus-view {
+    top:max(0px,100px - 13vw);max-height:73vw;
+    mask-image:linear-gradient(transparent,black 10% 65%,transparent)
+  }
+}
+.opportunities {border-top:var(--fine)}
+.openings {display:grid;grid-template-columns:1fr 1fr;gap:8%;margin:44px 0}
+.openings p {margin-top:12px}
+.opportunities>p {max-width:58ch}
+.opportunities address {font-style:normal;margin-top:32px;border-bottom:var(--fine)}
+.opportunities address a {border-top:var(--fine);display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:12px;font-size:clamp(20px,1.95vw,34px);font-weight:575;letter-spacing:-.052em}
+.opportunities address small {display:block;margin-top:4px;font:400 .69em/1.3 var(--mono);letter-spacing:0}
+
+@media(max-width:1000px) {
+  .team-statement {padding-inline:7%;grid-template-columns:2fr 3fr;gap:6%}
+  .topic {column-gap:6%}
+  .opportunities,.intro {width:86%}
+  .record-meta {text-wrap:pretty}
+  .paper:not([hidden]) {grid-template-columns:23% 1fr}
+}
+@media(max-width:740px) {
+  :root {--display:clamp(36px,9.2vw,53px);--subhead:clamp(26px,7vw,34px);--space:78px}
+  .front {height:clamp(418px,59svh,580px);gap:15px;min-height:0;padding-bottom:40px}
+  [data-page=contact] .front {height:clamp(374px,77vw + 120px,560px)}
+  .front h1 {font-size:clamp(40px,13.3vw,86px);letter-spacing:-.073em}
+  .aside-note {font-size:clamp(12px,3.1vw,15px)}
+  .intro {grid-template-columns:1fr;gap:22px;padding:64px 0}
+  .intro p,.team-statement p {font-size:17px}
+  .topic {grid-template-columns:1fr;gap:40px;margin-bottom:96px}
+  .topic:nth-child(even) .prose {grid-area:auto;margin-left:0}
+  .lens {width:min(88%,400px);margin:auto}
+  .prose {margin:0 3%;max-width:none}
+  .topic:nth-child(even) .prose {margin-inline:3%}
+  .join-note {padding:56px 6vw 90px}
+  .team-statement {grid-template-columns:1fr;gap:22px;padding:28px 6% 62px}
+  .bibliography {width:87%}
+  .paper:not([hidden]) {grid-template-columns:1fr;gap:15px}
+  .paper-filters {gap:6px 18px;font-size:clamp(12px,3.35vw,16px);margin-bottom:20px}
+  .record-meta {flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+  .paper p {font-size:15px}
+  .feature-story,.screening>a,.lab-update {grid-template-columns:1fr;gap:24px}
+  .screen-title {grid-area:auto}
+  .playback,.video-frame {border-radius:17px}
+  .talk-front {height:auto;padding:130px 6% max(100px,16svh)}
+  .talk-front h1 {font-size:clamp(34px,8.9vw,54px);letter-spacing:-.059em;line-height:1;margin:30px auto 22px}
+  .watch-links {font-size:clamp(12px,3.24vw,15px);gap:12px;flex-wrap:wrap}
+  .openings {grid-template-columns:1fr;gap:28px;margin:30px 0}
+  .opportunities address a {display:grid;gap:10px;font-size:clamp(18px,5vw,26px);overflow-wrap:anywhere}
+  .opportunities address small {font-size:14px}
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .front:not(.talk-front) {min-height:390px}
+  .front h1 {font-size:clamp(42px,9vw,64px)}
+  .talk-front h1 {font-size:36px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .front h1 {animation:none}
+  .lens:hover img {transform:none}
+}

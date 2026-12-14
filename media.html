@@ -1,15 +1,77 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-edition="lab">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=news.html#evo-2">
-  <link rel="canonical" href="https://ustc-cbio.github.io/news.html">
-  <title>News &amp; Media | CBIO Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch paper readings and discussions from CBIO Lab at USTC.">
+  <title>Media | CBIO Lab</title>
+  <link rel="icon" href="assets/cbio-lab-favicon.png">
+  <link rel="stylesheet" href="site.css?v=602811ba78">
+  <link rel="stylesheet" href="end.css?v=03e209420a">
+  <link rel="stylesheet" href="pages.css?v=6ddf779362">
+  <link rel="stylesheet" href="cbio.css?v=250f89f1a6">
+  <script defer src="navigation.js?v=fd8f8a546b"></script>
+  <script defer src="pages.js?v=42446e5498"></script>
+  <script defer src="zh.js?v=b19d1937db"></script>
+  <script defer src="i18n.js?v=5957d5c536"></script>
 </head>
-<body>
-  <main>
-    <p>Find the Evo 2 paper reading on the <a href="news.html#evo-2">News &amp; Media page</a>.</p>
+<body data-page="media">
+  <a class="skip" href="#evo-2">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="CBIO Lab home">
+      <span class="sign"><img src="assets/cbio-lab-logo.png" alt=""></span>
+      <span class="letters"><img src="assets/cbio-lab-logo.png" alt="CBIO Lab"></span>
+    </a>
+    <nav id="menu" aria-label="Main">
+      <a href="research.html">Research</a>
+      <a href="team.html">Team</a>
+      <a href="publications.html">Publications</a>
+      <a href="news.html">News</a>
+      <a href="media.html" aria-current="page">Media</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="toggle" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span></button>
+    <div class="language">
+      <button class="language-trigger" type="button" aria-label="Language: English" aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5h12M8 2v3m4 0C11 11 7 15 3 17M5 9c1.5 3 3.5 5 6 6.5M12 22l5-12 5 12m-8-4h6"/>
+        </svg>
+        <span>English</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </button>
+      <div class="language-menu" id="language-menu" role="menu" aria-label="Language" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-lang="zh" lang="zh-CN"><span>中文</span><span aria-hidden="true">ZH</span></button>
+        <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-lang="en" lang="en"><span>English</span><span aria-hidden="true">EN</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <section class="front" aria-labelledby="page-title">
+      <canvas class="atmosphere" aria-hidden="true"></canvas>
+      <p class="aside-note">Paper readings and discussions</p>
+      <h1 id="page-title">Media</h1>
+    </section>
+    <section class="screening" id="evo-2" aria-label="Latest paper reading">
+      <a id="media" href="media-talk.html">
+        <div class="playback"><img src="assets/evo2-bilibili-cover.jpg" alt="Evo 2 paper in Nature"><span class="play-icon" aria-hidden="true"></span></div>
+        <div class="screen-title">
+          <div><p class="byline">Paper Reading #01 · Nature</p><h2>Evo 2: Genome Modeling and Design across the Tree of Life</h2></div>
+          <span class="ending-pill">Watch video</span>
+        </div>
+      </a>
+    </section>
   </main>
+  <footer class="ending-footer ending-cbio">
+        <nav class="ending-nav" aria-label="Footer">
+          <div class="ending-col"><h3>Lab</h3><a href="research.html">Research</a><a href="team.html">Our Team</a></div>
+          <div class="ending-col"><h3>Resources</h3><a href="publications.html">Publications</a></div>
+          <div class="ending-col"><h3>Updates</h3><a href="news.html">News</a><a href="media.html">Media</a></div>
+          <div class="ending-col"><h3>Contact</h3><a href="contact.html">Contact us</a><a href="mailto:kkzhang08@ustc.edu.cn">kkzhang08@ustc.edu.cn</a></div></nav>
+        <div class="ending-base">
+          <a href="index.html" aria-label="CBIO Lab home" class="ending-brand"><img alt="CBIO Lab" src="assets/cbio-lab-logo.png" loading="lazy"></a>
+          <small>© 2026 CBIO Lab <span>Computational Biology and Intelligent Omics</span></small>
+          <div class="ending-links"><a aria-label="University of Science and Technology of China" href="https://www.ustc.edu.cn/">USTC ↗</a><a aria-label="State Key Laboratory of Cognitive Intelligence" href="https://cogskl.iflytek.com/">SKL ↗</a></div>
+        </div>
+      </footer>
 </body>
 </html>

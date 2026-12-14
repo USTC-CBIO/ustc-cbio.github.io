@@ -1,0 +1,61 @@
+/* The two directories use the same margins, column widths and photo crops. */
+.people-directory,.home-team .section-heading,.home-portraits {
+  width:min(87.5%,1440px);margin-inline:auto
+}
+.portraits,.home-portraits {
+  --gap:2.4vw;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px var(--gap)
+}
+/* Keep the width of a single student card when spacing three faculty across a row. */
+@media(min-width:1001px) {
+  .roster:first-child .portraits,.home-portraits {
+    grid-template-columns:repeat(3,calc((100% - 3 * var(--gap)) / 4));
+    justify-content:space-evenly
+  }
+}
+.person {position:relative;text-align:center;align-self:start;scroll-margin-top:96px}
+.headshot {
+  position:relative;aspect-ratio:1;border-radius:clamp(14px,1.4vw,28px);
+  background:white;overflow:hidden
+}
+.headshot img {display:block;width:100%;height:100%;background:#fefefe;object-fit:contain}
+.home-portraits .headshot img,.roster:first-child .headshot img {
+  position:absolute;inset:0;object-fit:cover;object-position:50% 7%
+}
+.person:target .headshot {box-shadow:0 0 0 2px var(--teal),0 4px 20px #16346921}
+#content .person h3,.person-name {
+  display:block;font-size:clamp(21px,1.8vw,32px);line-height:1.1;
+  font-weight:615;letter-spacing:-.048em;margin-top:16px
+}
+.person button {letter-spacing:inherit;cursor:default}
+.person button:focus-visible,.person:focus-visible {outline:none}
+.person:focus-visible .headshot,.person:has(button:focus-visible) .headshot {
+  outline:3px solid var(--teal);outline-offset:4px
+}
+.person-details {
+  position:absolute;inset:auto 0 0;padding:18% 6% 7%;color:white;
+  background:linear-gradient(transparent,#021e32d9 46%,#021e32f5);
+  display:grid;gap:5px;justify-items:center;text-wrap:balance;
+  pointer-events:none;visibility:hidden;opacity:0;transition:opacity .12s,visibility 0s .12s
+}
+.person-title {font-size:clamp(15px,1.4vw,23px);font-weight:615;line-height:1.18}
+.affiliation {font-size:clamp(13px,1.12vw,18px);line-height:1.35;max-width:26ch}
+.person:hover:not(.touch):not(.dismissed) .person-details,
+.person.is-open .person-details {visibility:visible;opacity:1;transition-delay:0s}
+@media(max-width:1000px) {
+  .portraits,.home-portraits {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:740px) {
+  .people-directory,.home-team .section-heading,.home-portraits {width:90%}
+  .portraits,.home-portraits {--gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .home-portraits .person:last-child:nth-child(odd),.roster:first-child .person:last-child:nth-child(odd) {
+    grid-column:1/-1;justify-self:center;width:calc((100% - var(--gap)) / 2)
+  }
+  #content .person h3,.person-name {font-size:clamp(17px,4.6vw,27px);margin-top:12px}
+  .person-details {padding:17% 4% 7%;gap:3px;background:linear-gradient(transparent,#021e32d9 32%,#021e32f5)}
+  .person-title {font-size:clamp(14px,3.7vw,19px)}
+  .affiliation {font-size:clamp(12px,3vw,16px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .person-details {transition:none}
+}

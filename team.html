@@ -1,49 +1,232 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Meet the interdisciplinary researchers and collaborators of CBIO Lab at USTC."><meta name="theme-color" content="#ffffff"><title>Team | CBIO Lab</title>
-<link rel="icon" href="assets/cbio-lab-favicon.png" type="image/png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20260835"><link rel="stylesheet" href="team-bubbles.css?v=20260841"><script src="script.js?v=20260829" defer></script><script src="team.js?v=20261123-2" defer></script></head><body data-page="team">
-<header class="site-header"><div class="header-inner"><a class="logo" href="index.html" aria-label="CBIO Lab home"><span class="logo-image" role="img" aria-label="CBIO Lab"></span></a><button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="research.html">Research</a><a class="active" href="team.html">Team</a><a href="publications.html">Publications</a><a href="news.html">News &amp; Media</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="page-shell inner-content"><section class="inner-hero compact" style="--page-image:url('assets/three-dimensional-omics-hero-v2.webp')"><div><div class="eyebrow">CBIO LAB · TEAM</div><h1>Different backgrounds. One shared curiosity.</h1><p>We bring together machine learning, bioinformatics, genomics, medicine, and experimental biology.</p></div></section>
-<section class="intro-row"><h2>Meet the lab</h2><p>An interdisciplinary community built around rigorous science, generous collaboration, and meaningful biological questions. We are based at the <span class="hl-teal">University of Science and Technology of China</span> and supported by the <span class="hl-teal">State Key Laboratory of Cognitive Intelligence</span>.</p></section>
-<section class="content-block team-people"><div class="team-stage" data-team-stage>
-<section class="team-field team-leadership" aria-labelledby="team-leadership-title"><h3 id="team-leadership-title">Academic leadership</h3><div class="team-bubble-row" data-team-group="leadership"></div></section>
-<section class="team-field team-members" aria-labelledby="team-members-title"><h3 id="team-members-title">Lab members</h3><div class="team-bubble-row" data-team-group="member"></div></section>
-<section class="team-field team-collaborators" aria-labelledby="team-collaborators-title"><h3 id="team-collaborators-title">Collaborators</h3><div class="team-bubble-row" data-team-group="collaborator"></div></section>
-</div></section></main>
-<footer class="site-footer">
-  <div class="site-footer-inner">
-    <div class="site-footer-grid">
-      <div class="footer-brand">
-        <a class="footer-brand-logo" href="index.html" aria-label="CBIO Lab home">
-          <img class="footer-logo" src="assets/cbio-lab-logo.png" alt="CBIO Lab">
-        </a>
-      </div>
-      <div class="footer-column">
-        <h2>Explore</h2>
-        <nav class="footer-nav" aria-label="Explore">
-          <a href="research.html">Research</a>
-          <a href="team.html">Team</a>
-          <a href="publications.html">Publications</a>
-          <a href="news.html">News &amp; Media</a>
-        </nav>
-      </div>
-      <div class="footer-column">
-        <h2>Friendly links</h2>
-        <nav class="footer-links" aria-label="Friendly links">
-          <a class="footer-link" href="https://cogskl.iflytek.com/" target="_blank" rel="noopener noreferrer">
-            <span>State Key Laboratory of Cognitive Intelligence</span>
-            <svg class="footer-link-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"></path></svg>
-          </a>
-          <a class="footer-link" href="https://www.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">
-            <span>University of Science and Technology of China</span>
-            <svg class="footer-link-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"></path></svg>
-          </a>
-        </nav>
+<!doctype html>
+<html lang="en" data-edition="lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the researchers, students and collaborators of CBIO Lab at USTC.">
+  <title>Team | CBIO Lab</title>
+  <link rel="icon" href="assets/cbio-lab-favicon.png">
+  <link rel="stylesheet" href="site.css?v=602811ba78">
+  <link rel="stylesheet" href="end.css?v=03e209420a">
+  <link rel="stylesheet" href="pages.css?v=6ddf779362">
+  <link rel="stylesheet" href="cbio.css?v=250f89f1a6">
+  <link rel="stylesheet" href="people.css?v=55c963e702">
+  <script defer src="navigation.js?v=fd8f8a546b"></script>
+  <script defer src="people.js?v=726ec1096e"></script>
+  <script defer src="pages.js?v=42446e5498"></script>
+  <script defer src="zh.js?v=b19d1937db"></script>
+  <script defer src="i18n.js?v=5957d5c536"></script>
+</head>
+<body data-page="team">
+  <a class="skip" href="#entry">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="CBIO Lab home">
+      <span class="sign"><img src="assets/cbio-lab-logo.png" alt=""></span>
+      <span class="letters"><img src="assets/cbio-lab-logo.png" alt="CBIO Lab"></span>
+    </a>
+    <nav id="menu" aria-label="Main">
+      <a href="research.html">Research</a>
+      <a href="team.html" aria-current="page">Team</a>
+      <a href="publications.html">Publications</a>
+      <a href="news.html">News</a>
+      <a href="media.html">Media</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="toggle" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span></button>
+    <div class="language">
+      <button class="language-trigger" type="button" aria-label="Language: English" aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5h12M8 2v3m4 0C11 11 7 15 3 17M5 9c1.5 3 3.5 5 6 6.5M12 22l5-12 5 12m-8-4h6"/>
+        </svg>
+        <span>English</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </button>
+      <div class="language-menu" id="language-menu" role="menu" aria-label="Language" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-lang="zh" lang="zh-CN"><span>中文</span><span aria-hidden="true">ZH</span></button>
+        <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-lang="en" lang="en"><span>English</span><span aria-hidden="true">EN</span></button>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span data-year></span> CBIO Lab</span>
-      <span>Computational Biology and Intelligent Omics</span>
+  </header>
+  <main id="content">
+    <section class="front" aria-labelledby="page-title">
+      <img class="campus-view" src="images/gaoxin-night.png" alt="The USTC Gaoxin Campus Library at night" fetchpriority="high">
+      <p class="aside-note">Spatial omics at USTC</p>
+      <h1 id="page-title">Our Team</h1>
+    </section>
+    <section class="team-statement" id="entry">
+      <h2>Meet the lab</h2>
+      <p>We work across machine learning, bioinformatics, genomics, medicine and experimental biology. Our group is based at the University of Science and Technology of China and supported by the State Key Laboratory of Cognitive Intelligence.</p>
+    </section>
+    <div class="people-directory">
+      <section class="roster" aria-labelledby="leadership">
+        <h2 id="leadership">Academic leadership</h2>
+        <div class="portraits">
+          <article class="person" id="kai-zhang">
+            <div class="headshot">
+              <img src="assets/avatars/kai-zhang.png" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="kai-zhang-details">
+                <span class="person-title">Associate Researcher</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="kai-zhang-details" aria-describedby="kai-zhang-details">Kai Zhang</button></h3>
+          </article>
+          <article class="person" id="qi-liu">
+            <div class="headshot">
+              <img src="assets/avatars/qi-liu.png" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="qi-liu-details">
+                <span class="person-title">Professor</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="qi-liu-details" aria-describedby="qi-liu-details">Qi Liu</button></h3>
+          </article>
+          <article class="person" id="enhong-chen">
+            <div class="headshot">
+              <img src="assets/avatars/chen-enhong.png" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="enhong-chen-details">
+                <span class="person-title">Professor</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="enhong-chen-details" aria-describedby="enhong-chen-details">Enhong Chen</button></h3>
+          </article>
+        </div>
+      </section>
+      <section class="roster" aria-labelledby="member">
+        <h2 id="member">Lab members</h2>
+        <div class="portraits">
+          <article class="person" id="yuhang-yang">
+            <div class="headshot">
+              <img src="images/yuhang-yang.jpg" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="yuhang-yang-details">
+                <span class="person-title">MSc</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="yuhang-yang-details" aria-describedby="yuhang-yang-details">Yuhang Yang</button></h3>
+          </article>
+          <article class="person" id="tenghao-wang">
+            <div class="headshot">
+              <img src="assets/avatars/tenghao-wang.jpg" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="tenghao-wang-details">
+                <span class="person-title">MSc</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="tenghao-wang-details" aria-describedby="tenghao-wang-details">Tenghao Wang</button></h3>
+          </article>
+          <article class="person" id="yonggan-bu">
+            <div class="headshot">
+              <img src="assets/avatars/yonggan-bu.png" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="yonggan-bu-details">
+                <span class="person-title">Undergraduate</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="yonggan-bu-details" aria-describedby="yonggan-bu-details">Yonggan Bu</button></h3>
+          </article>
+          <article class="person" id="bin-ma">
+            <div class="headshot">
+              <img src="assets/avatars/bin-ma.png" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="bin-ma-details">
+                <span class="person-title">Undergraduate</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="bin-ma-details" aria-describedby="bin-ma-details">Bin Ma</button></h3>
+          </article>
+          <article class="person" id="yijia-qiu">
+            <div class="headshot">
+              <img src="assets/avatars/yijia-qiu.png" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="yijia-qiu-details">
+                <span class="person-title">Undergraduate</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="yijia-qiu-details" aria-describedby="yijia-qiu-details">Yijia Qiu</button></h3>
+          </article>
+          <article class="person" id="junyu-li">
+            <div class="headshot">
+              <img src="assets/avatars/junyu-li.jpg" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="junyu-li-details">
+                <span class="person-title">Undergraduate</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="junyu-li-details" aria-describedby="junyu-li-details">Junyu Li</button></h3>
+          </article>
+          <article class="person" id="yunhan-wang">
+            <div class="headshot">
+              <img src="assets/avatars/yunhan-wang.jpg" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="yunhan-wang-details">
+                <span class="person-title">Undergraduate</span>
+                <span class="affiliation">University of Science and Technology of China</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="yunhan-wang-details" aria-describedby="yunhan-wang-details">Yunhan Wang</button></h3>
+          </article>
+        </div>
+      </section>
+      <section class="roster" aria-labelledby="collaborator">
+        <h2 id="collaborator">Collaborators</h2>
+        <div class="portraits">
+          <article class="person" id="yiming-luo">
+            <div class="headshot">
+              <img src="assets/avatars/yiming-luo.png" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="yiming-luo-details">
+                <span class="person-title">MD</span>
+                <span class="affiliation">Peking University Cancer Hospital</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="yiming-luo-details" aria-describedby="yiming-luo-details">Yiming Luo</button></h3>
+          </article>
+          <article class="person" id="keyan-wang">
+            <div class="headshot">
+              <img src="assets/avatars/keyan-wang.jpg" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="keyan-wang-details">
+                <span class="person-title">MD</span>
+                <span class="affiliation">Peking University Cancer Hospital</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="keyan-wang-details" aria-describedby="keyan-wang-details">Keyan Wang</button></h3>
+          </article>
+          <article class="person" id="shengyuan-zhou">
+            <div class="headshot">
+              <img src="assets/avatars/shengyuan-zhou.png" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="shengyuan-zhou-details">
+                <span class="person-title">Undergraduate</span>
+                <span class="affiliation">Peking University Cancer Hospital</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="shengyuan-zhou-details" aria-describedby="shengyuan-zhou-details">Shengyuan Zhou</button></h3>
+          </article>
+          <article class="person" id="pengfei-guan">
+            <div class="headshot">
+              <img src="assets/avatars/pengfei-guan.jpg" alt="" loading="lazy" decoding="async">
+              <div class="person-details" id="pengfei-guan-details">
+                <span class="person-title">Undergraduate</span>
+                <span class="affiliation">Peking University Cancer Hospital</span>
+              </div>
+            </div>
+            <h3><button type="button" aria-expanded="false" aria-controls="pengfei-guan-details" aria-describedby="pengfei-guan-details">Pengfei Guan</button></h3>
+          </article>
+        </div>
+      </section>
     </div>
-  </div>
-</footer>
-</body></html>
+    <aside class="join-note"><h2>Interested in joining us?</h2><a class="ending-pill" href="contact.html#opportunities-title">Get in touch</a></aside>
+  </main>
+  <footer class="ending-footer ending-cbio">
+        <nav class="ending-nav" aria-label="Footer">
+          <div class="ending-col"><h3>Lab</h3><a href="research.html">Research</a><a href="team.html">Our Team</a></div>
+          <div class="ending-col"><h3>Resources</h3><a href="publications.html">Publications</a></div>
+          <div class="ending-col"><h3>Updates</h3><a href="news.html">News</a><a href="media.html">Media</a></div>
+          <div class="ending-col"><h3>Contact</h3><a href="contact.html">Contact us</a><a href="mailto:kkzhang08@ustc.edu.cn">kkzhang08@ustc.edu.cn</a></div></nav>
+        <div class="ending-base">
+          <a href="index.html" aria-label="CBIO Lab home" class="ending-brand"><img alt="CBIO Lab" src="assets/cbio-lab-logo.png" loading="lazy"></a>
+          <small>© 2026 CBIO Lab <span>Computational Biology and Intelligent Omics</span></small>
+          <div class="ending-links"><a aria-label="University of Science and Technology of China" href="https://www.ustc.edu.cn/">USTC ↗</a><a aria-label="State Key Laboratory of Cognitive Intelligence" href="https://cogskl.iflytek.com/">SKL ↗</a></div>
+        </div>
+      </footer>
+</body>
+</html>

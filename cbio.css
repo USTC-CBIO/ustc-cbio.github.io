@@ -1,0 +1,217 @@
+/* CBIO wordmark samples and the darker colours used for text on white. */
+:root {
+  --blue:#2460a7;
+  --teal:#237d7f;
+  --green:#268e49;
+  --ink:#082e3d;
+  --action:#096351;
+  --paper:#f6faf9;
+  --fine:1px solid #12425836;
+  --travel:960svh;
+}
+:root[data-edition=lab] {--travel:960svh}
+html {background:var(--paper)}
+::selection {color:#06283e;background:#7ee1bb}
+[data-edition=lab] header:is(.pale,:not(.pale)) {
+  width:min(90%,1420px);color:var(--ink);background:linear-gradient(115deg,#ffffffef,#f1fffcdf 76%,#ffffffdb);
+  box-shadow:0 6px 28px #092a3b16,inset 0 0 0 1px #ffffffb8;
+  padding-inline:21px 10px;height:60px;border-radius:32px;gap:clamp(26px,4vw,80px);
+  transition:width .56s cubic-bezier(.23,.84,.22,1),gap .56s cubic-bezier(.23,.84,.22,1)
+}
+[data-edition=lab] header .brand img,.ending-brand img {filter:url("#lab-ink")}
+header .brand,.ending-brand {mix-blend-mode:multiply}
+header nav a {font-size:clamp(14px,1.19vw,17px);font-weight:545;letter-spacing:-.026em}
+header nav a:hover,header nav a[aria-current],.ending-col a:hover,.ending-links a:hover {color:var(--action)}
+#menu:not(:has(a:hover)) a:not([aria-current]) {opacity:1}
+header nav a[aria-current] {font-weight:665}
+.ending-pill,.feature-story .ending-pill {
+  color:#fff;background:#0a4153;box-shadow:none;font-size:16px;font-weight:555;
+  letter-spacing:-.025em;min-height:40px;transition:background .24s,transform .24s
+}
+.ending-pill:hover,.feature-story .ending-pill:hover {background:var(--action);box-shadow:none}
+.language {position:relative;flex:none;letter-spacing:0}
+.language-trigger {
+  display:flex;align-items:center;justify-content:center;gap:7px;width:118px;height:40px;
+  border-radius:22px;background:#0a4153;color:white;font-size:15px;font-weight:510;letter-spacing:-.015em;
+  transition:background .2s
+}
+.language-trigger:is(:hover,[aria-expanded=true]) {background:var(--action)}
+.language-trigger:focus-visible {outline-color:var(--action);outline-offset:2px}
+.language-trigger svg:last-child {transition:transform .2s}
+.language-trigger[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+.language-menu {
+  position:absolute;top:calc(100% + 16px);right:0;width:172px;padding-block:4px;
+  border:var(--fine);border-radius:13px;background:var(--paper);color:var(--ink);
+  overflow:hidden;box-shadow:0 10px 26px #0e3c481a
+}
+.language-menu button {
+  display:flex;align-items:center;justify-content:space-between;width:100%;padding-inline:15px;
+  min-height:44px;letter-spacing:0;font-size:16px;font-weight:425
+}
+.language-menu button span:last-child {font-size:14px;color:#446875}
+.language-menu button:hover {background:#edf5f3}
+.language-menu button[aria-checked=true] {background:#e4f1f6;color:var(--action)}
+.language-menu button[aria-checked=true] span:last-child {color:inherit}
+.language-menu button:focus-visible {outline-offset:-3px;outline-width:1px}
+@media(prefers-reduced-motion:no-preference) {
+  .language-menu:not([hidden]) {animation:show-language .16s ease-out}
+}
+@keyframes show-language {from {opacity:0;transform:translateY(-4px)}}
+@media(min-width:1051px) and (pointer:fine), (min-width:1051px) and (pointer:none) {
+  [data-edition=lab] header.folded:not(:hover,:focus-within) {width:288px;gap:0}
+  [data-edition=lab] header.folded:not(:hover,:focus-within) .letters {opacity:1;visibility:visible;pointer-events:auto}
+  #menu a[aria-current] {position:relative}
+  #menu a[aria-current]::before {
+    content:"";position:absolute;top:calc(50% - 3px);left:-12px;width:6px;aspect-ratio:1;
+    border-radius:50%;background:var(--green)
+  }
+}
+@media(max-width:1050px) {
+  [data-edition=lab] header:is(.pale,:not(.pale)) {padding-inline:18px 14px;gap:0;height:54px}
+  header .brand .letters {display:block!important}
+  header .brand {transform-origin:left center;transform:scale(.93)}
+  header .toggle {margin-left:auto}
+  .language {margin-left:12px}
+  .language-trigger {width:108px;height:36px;gap:5px;font-size:14px}
+  header nav {top:62px;background:#f8fdfc;box-shadow:0 18px 28px #0e3c481a}
+  header nav a {font-size:24px}
+}
+@media(max-width:375px) {
+  .language {margin-left:6px}
+  .language-trigger {width:102px;gap:4px}
+}
+@media(max-width:340px) {
+  .language-trigger {width:86px}
+  .language-trigger svg:first-child {display:none}
+}
+.ending-footer {color:var(--ink)}
+.ending-col h3 {color:#486975}
+.ending-base {background:#edf5f3}
+.ending-base small span {display:block;font-weight:460;color:#446875}
+.ending-cbio .ending-base {padding-block:26px}
+.ending-cbio .ending-links a {white-space:nowrap}
+.ending-col a {letter-spacing:-.05em}
+
+/* The same tissue is shown first as a map, then in its original colours. */
+#top,.scene {background:#031f35;color:white}
+.scene {background:
+  radial-gradient(ellipse at 75% 28%,#085d615c,transparent 50%),
+  radial-gradient(ellipse at 21% 37%,#084f853f,transparent 43%),#031d33}
+[data-edition=lab] #photo {filter:none;opacity:0}
+#points {transform-origin:49% 44.8%}
+.sunset {background:radial-gradient(ellipse at 60% 24%,#096f6b,#043759 72%,#012336)}
+.shade {background:linear-gradient(180deg,#04243835,transparent 24% 51%,#031e328c 76%,#02192ef7 100%)}
+.opening {padding:0 5% clamp(22px,4svh,62px)}
+.opening h1 {
+  max-width:min(100%,11.5em);font-size:clamp(36px,min(5.65vw,10.4svh),128px);
+  line-height:1.04;letter-spacing:-.058em;
+  text-shadow:0 4px 28px #011727a8;font-weight:590;padding:0 0 clamp(30px,6svh,62px);text-wrap:balance
+}
+.home-line {width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  font:500 clamp(13px,1vw,17px)/1.4 var(--mono);letter-spacing:-.035em;color:#f3fffc}
+.intensity {position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.home-line .discover {grid-column:2;font:inherit;justify-self:center;min-width:0;text-shadow:none}
+.home-line .discover span {font:400 1.25em/1 Inter,sans-serif;margin-left:6px}
+.view-modes {display:flex;align-items:center;justify-self:end;gap:4px}
+.view-modes button {color:#b6d7e4;min-height:42px;padding:5px 9px;display:inline-flex;align-items:center;gap:8px;letter-spacing:inherit}
+.view-modes button::before {content:"";height:9px;width:9px;border:1px solid currentColor}
+.view-modes button:last-child {padding-right:0}
+.view-modes button:last-child::before {border-radius:50%}
+.view-modes button[aria-pressed=true],.view-modes button:hover {color:white}
+.view-modes button[aria-pressed=true]::before {background:#67eca8;border-color:#67eca8;box-shadow:0 0 11px #40d7aa8c}
+.scene .gauge {width:3px;background:linear-gradient(#53b8ef,#6df1b3);box-shadow:none}
+.gauge i {left:-3px;width:9px;height:9px;border-radius:50%;box-shadow:0 0 10px #b9ebff80}
+.mission {background:#eef9f6df}
+.mission h2 {margin-top:0;font-weight:600;line-height:1.02}
+[data-edition=lab] figcaption i {height:5px;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green))}
+figcaption i:after {height:11px;top:-4px;border-radius:6px;width:11px;background:white;box-shadow:0 0 0 1px #13435a46}
+#path:before {background:linear-gradient(90deg,var(--blue),var(--green))}
+#path:after {width:11px;height:11px;left:calc(50% - 6px);border-radius:50%;background:var(--green);clip-path:none}
+
+/* Both ends of the zoom keep the full field of view and its legend in frame. */
+@media(min-width:761px) and (min-height:580px) and (prefers-reduced-motion:no-preference) {
+  .pan {width:100%}
+  .pan figure {left:23%;width:54%;transform:translateX(var(--specimen-offset,36%))}
+  [data-edition=lab] .specimen {width:min(87%,64svh,860px);top:49%}
+  .pan figcaption {left:11%;right:11%;bottom:7%}
+  .copy {top:50%;width:31%}
+  .copy.left {left:8%}
+  .copy.right {right:8%}
+  .copy h2 {font-size:clamp(34px,3.6vw,68px);font-weight:570}
+  .copy p {margin-top:18px;max-width:31ch;text-wrap:pretty;font-size:clamp(16px,1.38vw,23px)}
+}
+
+@media(max-height:579px),(prefers-reduced-motion:reduce) {
+  .intensity {clip-path:inset(0 0 0 50%)}
+  .pan figcaption i:after {left:50%}
+}
+
+/* Lab work and people */
+.home-stories {padding:clamp(70px,8vw,155px) max(6%,(100% - 1480px)/2)}
+.section-heading {display:flex;justify-content:space-between;align-items:baseline;gap:22px;margin-bottom:clamp(30px,4vw,64px)}
+.section-heading h2,.beacon h2 {font-size:clamp(46px,5.65vw,106px);line-height:.99;font-weight:580}
+.section-heading>a,.archives a {font-size:clamp(15px,1.22vw,22px);color:var(--action);font-weight:565;white-space:nowrap}
+.archives {display:flex;gap:clamp(16px,2.25vw,30px)}
+.section-heading>a:hover,.archives a:hover {text-decoration:underline;text-underline-offset:.23em}
+.home-journal a>span:nth-child(2) {font:500 clamp(13px,1.1vw,17px)/1.5 var(--mono);color:#226274;letter-spacing:-.04em}
+.home-journal a:hover h3,.home-portraits a:hover {color:var(--action)}
+.home-journal {display:grid;gap:clamp(15px,2.1vw,36px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-team {padding-block:clamp(70px,8vw,155px);background:#e5f2f1}
+.journal-art {background:#fff;display:block;position:relative;aspect-ratio:16/9;overflow:hidden;margin-bottom:22px}
+.journal-art img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.home-journal a[href="news.html#lab-update"] img {object-position:50% 42%}
+.journal-video .journal-art {display:grid;place-items:center;background:#dcecf1}
+.journal-video img {width:86%;height:auto;box-shadow:0 3px 18px #07314620}
+.journal-video .journal-art::after {
+  content:"";position:absolute;right:5%;bottom:8%;width:clamp(36px,3.3vw,50px);aspect-ratio:1;border-radius:50%;
+  background:#0a4153 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' d='M5 2 18 10 5 18Z'/%3E%3C/svg%3E") 52% center/42% no-repeat
+}
+.home-journal a:hover img {transform:scale(1.05)}
+.home-journal h3 {
+  font-size:clamp(18px,2vw,34px);font-weight:550;line-height:1.1;letter-spacing:-.05em;
+  margin-top:10px;max-width:17ch;text-wrap:balance
+}
+.beacon {position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(172px,21.5vw,360px) 4% clamp(74px,8.5vw,180px);color:white;background:var(--ink)}
+.beacon img {z-index:-2;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 70%}
+.beacon:after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#022c42df,#032c40b8 54%,#05374c30);z-index:-1}
+.beacon .ending-pill {background:white;color:var(--ink)}
+.beacon h2 {margin:16px 0 38px;font-size:clamp(55px,7.9vw,136px)}
+@media(max-width:760px) {
+  :root[data-edition=lab] {--travel:800svh}
+  .opening {padding:0 6% max(14px,env(safe-area-inset-bottom))}
+  .opening h1 {font-size:8.35vw;padding-bottom:clamp(30px,7svh,64px)}
+  .home-line {display:flex;justify-content:space-between;gap:6px;font-size:12px;letter-spacing:-.035em}
+  .home-line .discover {white-space:nowrap}
+  .view-modes {gap:0}
+  .view-modes button {padding-inline:6px;gap:6px}
+  .section-heading {align-items:start;flex-direction:column;gap:15px}
+  .section-heading h2 {font-size:clamp(38px,9.6vw,54px)}
+  .home-journal {grid-template-columns:1fr;gap:44px}
+  .journal-art {margin-bottom:14px}
+  .home-journal h3 {font-size:22px;margin-top:6px}
+  .beacon {padding-block:min(43vw,224px) 64px}
+  .beacon img {max-height:73vw;mask-image:linear-gradient(black 55%,transparent)}
+  .beacon p {text-wrap:balance;font-size:15px}
+}
+@media(max-height:520px) {
+  .opening {padding-bottom:8px}
+  .opening h1 {font-size:min(8.35vw,9svh);padding-bottom:8px}
+}
+/* Chinese text uses the same layout and slightly looser line spacing. */
+html:lang(zh) body {font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:0}
+html:lang(zh) :is(header nav a,.home-line,.ending-col a,.ending-pill,.paper-filters button,.aside-note,.intro p,.team-statement p,.home-journal h3,.copy p,.opening h1) {letter-spacing:0}
+html:lang(zh) :is(main,.ending-footer) :is(h1,h2,h3):not(.paper h2,.person h3) {letter-spacing:-.023em;line-height:1.18}
+html:lang(zh) #content p:not(.paper p,.byline) {line-height:1.65}
+html:lang(zh) .opening h1 {font-family:inherit}
+html:lang(zh) .home-journal h3 {word-break:keep-all;max-width:9.6em}
+@media(max-width:760px) {
+  html:lang(zh) .home-journal h3 {max-width:none}
+}
+@media(max-width:760px) {
+  html:lang(zh) .home-line {letter-spacing:0}
+  html:lang(zh) .talk-front h1 {font-size:clamp(28px,7vw,46px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  :root[data-edition=lab] {--travel:100svh}
+  .mission {background:var(--paper)}
+}

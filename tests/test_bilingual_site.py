@@ -1,3 +1,4 @@
+import hashlib
 import re
 import unittest
 from pathlib import Path
@@ -10,73 +11,86 @@ PAGES = (
     "team.html",
     "publications.html",
     "news.html",
+    "media.html",
     "media-talk.html",
     "contact.html",
 )
 
 
-class EnglishSiteContractTests(unittest.TestCase):
-    def test_site_is_english_only(self):
-        corpus = "\n".join((ROOT / page).read_text(encoding="utf-8") for page in PAGES)
-        corpus += (ROOT / "script.js").read_text(encoding="utf-8")
-        corpus += (ROOT / "team.js").read_text(encoding="utf-8")
-        self.assertNotIn('src="i18n.js"', corpus)
-        self.assertNotIn("data-i18n", corpus)
-        self.assertNotIn("language-toggle", corpus)
-        self.assertIsNone(re.search(r"[\u4e00-\u9fff]", corpus))
+class BilingualSiteTests(unittest.TestCase):
+    def test_language_switcher_and_shared_runtime(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                self.assertIn('lang="en"', html)
+                self.assertIn('data-page="', html)
+                self.assertNotIn("noindex", html)
+                self.assertIn('data-lang="zh"', html)
+                self.assertIn('data-lang="en"', html)
+                self.assertIn('src="navigation.js', html)
+                self.assertLess(html.index('src="zh.js'), html.index('src="i18n.js'))
 
-    def test_pages_keep_page_ids_and_shared_runtime(self):
-        for page_name in PAGES:
-            content = (ROOT / page_name).read_text(encoding="utf-8")
-            self.assertIn('lang="en"', content, page_name)
-            self.assertIn('data-page="', content, page_name)
-            self.assertIn('src="script.js', content, page_name)
+    def test_local_assets_and_cache_keys(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            for url in re.findall(r'(?:href|src)="([^"]+)"', html):
+                if url.startswith(("https://", "mailto:", "#")):
+                    continue
+                path, _, version = url.split("#")[0].partition("?v=")
+                asset = ROOT / path
+                with self.subTest(page=name, asset=url):
+                    self.assertTrue(asset.is_file())
+                    if asset.suffix in (".css", ".js"):
+                        self.assertEqual(version, hashlib.sha256(asset.read_bytes()).hexdigest()[:10])
 
-    def test_header_dimensions_keep_desktop_and_responsive_contract(self):
-        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
-        self.assertIn(".site-header{height:190px", styles)
-        self.assertIn("@media(max-width:980px){.site-header{height:92px}", styles)
-        self.assertIn("@media(max-width:640px){.site-header{height:76px}", styles)
+    def test_home_opens_with_the_full_name_once(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        opening = home.split('<section id="top"', 1)[1].split("</section>", 1)[0]
+        title = "Computational Biology and Intelligent Omics"
+        self.assertIn(f"<h1>{title}</h1>", opening)
+        self.assertEqual(opening.count(title), 1)
+        self.assertIn('data-view="map"', opening)
+        self.assertIn('data-view="image"', opening)
 
     def test_named_research_projects_remain_exact(self):
         corpus = "\n".join((ROOT / page).read_text(encoding="utf-8") for page in PAGES)
         for project in ("stPainter", "DeepSpatial", "DriftST"):
             self.assertIn(project, corpus)
 
-    def test_team_uses_static_information_cards(self):
+    def test_team_cards_include_only_name_title_and_affiliation(self):
         team = (ROOT / "team.html").read_text(encoding="utf-8")
-        runtime = (ROOT / "team.js").read_text(encoding="utf-8")
-        self.assertNotIn("data-team-profile", team)
-        self.assertNotIn("data-person-id", runtime)
-        self.assertIn('name: "Keyan Wang"', runtime)
-        self.assertIn('role: "Direct PhD Student · Class of 2026"', runtime)
-        self.assertIn('institution: "Peking University Cancer Hospital"', runtime)
-        self.assertIn('class="person-institution"', runtime)
-        self.assertNotIn('class="person-bio"', runtime)
+        cards = re.findall(r'<article class="person" id="([^"]+)">(.*?)</article>', team, re.S)
+        self.assertEqual(len(cards), 14)
+        titles = ["Associate Researcher", "Professor", "Professor", "MSc", "MSc"]
+        titles += ["Undergraduate"] * 5 + ["MD", "MD", "Undergraduate", "Undergraduate"]
+        self.assertEqual([key for key, _ in cards[-4:]],
+                         ["yiming-luo", "keyan-wang", "shengyuan-zhou", "pengfei-guan"])
+        for i, (key, card) in enumerate(cards):
+            with self.subTest(person=key):
+                self.assertIn('aria-expanded="false"', card)
+                self.assertIn(f'aria-describedby="{key}-details"', card)
+                self.assertIn(f'id="{key}-details"', card)
+                affiliation = ("Peking University Cancer Hospital" if i >= 10
+                               else "University of Science and Technology of China")
+                fields = [text.strip() for text in re.split("<[^>]+>", card) if text.strip()]
+                self.assertEqual(fields, [titles[i], affiliation, key.replace("-", " ").title()])
+        self.assertIn('src="images/yuhang-yang.jpg"', team)
 
-    def test_academic_leadership_order_and_portraits(self):
-        runtime = (ROOT / "team.js").read_text(encoding="utf-8")
-        styles = (ROOT / "team-bubbles.css").read_text(encoding="utf-8")
-        leaders = [runtime.index(f'name: "{name}"') for name in ("Kai Zhang", "Qi Liu", "Enhong Chen")]
-        self.assertEqual(leaders, sorted(leaders))
-        portraits = {
-            "Kai Zhang": "assets/avatars/kai-zhang.png",
-            "Qi Liu": "assets/avatars/qi-liu.png",
-            "Enhong Chen": "assets/avatars/chen-enhong.png",
-        }
-        for name, portrait in portraits.items():
-            profile = re.search(
-                rf'name: "{re.escape(name)}".*?image: "([^"]+)"',
-                runtime,
-                re.DOTALL,
-            )
-            self.assertIsNotNone(profile, name)
-            self.assertEqual(profile.group(1), portrait, name)
-            self.assertTrue((ROOT / portrait).is_file(), portrait)
-        self.assertIn('role: "Professor · Doctoral Supervisor"', runtime)
-        self.assertIn(".team-leadership .team-bubble-row{grid-template-columns:repeat(3,minmax(0,1fr))}", styles)
-        self.assertIn(".team-members .team-bubble-row,.team-collaborators .team-bubble-row{grid-template-columns:repeat(3,minmax(0,1fr))}", styles)
-        self.assertIn(".person-bubble img{display:block;width:100%;height:100%;object-fit:contain", styles)
+    def test_home_faculty_matches_team_and_uses_hover(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        team = (ROOT / "team.html").read_text(encoding="utf-8")
+        for html in (home, team):
+            self.assertIn('href="people.css', html)
+            self.assertIn('src="people.js', html)
+        people = (ROOT / "people.css").read_text(encoding="utf-8")
+        self.assertIn(".person:hover", people)
+        self.assertIn("aspect-ratio:1", people)
+        leaders = re.findall(r'<a href="team.html#([^"]+)" class="person"(.*?)</a>', home, re.S)
+        self.assertEqual([key for key, _ in leaders], ["kai-zhang", "qi-liu", "enhong-chen"])
+        for key, card in leaders:
+            profile = team.split(f'<article class="person" id="{key}">', 1)[1].split("</article>", 1)[0]
+            self.assertIn(profile.split("<h3>")[0].strip(), card)
+            self.assertIn(f'id="{key}-name"', card)
 
     def test_publications_link_to_their_own_resources(self):
         content = (ROOT / "publications.html").read_text(encoding="utf-8")
@@ -98,7 +112,7 @@ class EnglishSiteContractTests(unittest.TestCase):
                 rows = [article for article in articles if paper_id in article]
                 self.assertEqual(len(rows), 1)
                 resource_links = re.findall(
-                    r'<a\s+href="([^"]+)"[^>]*>(?:(?!</a>).)*?<span>(Code|Data|Homepage)</span>\s*</a>',
+                    r'<a\s+href="([^"]+)"[^>]*>(?:(?!</a>).)*?<span>(Code|Data|Homepage)</span>\s*↗?\s*</a>',
                     rows[0],
                     re.DOTALL,
                 )
@@ -107,7 +121,7 @@ class EnglishSiteContractTests(unittest.TestCase):
     def test_main_navigation_uses_the_merged_publications_page(self):
         for page_name in PAGES:
             content = (ROOT / page_name).read_text(encoding="utf-8")
-            navigation = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', content, re.DOTALL)
+            navigation = re.search(r'<nav id="menu"[^>]*>(.*?)</nav>', content, re.DOTALL)
             self.assertIsNotNone(navigation, page_name)
             self.assertEqual(navigation.group(1).count('href="publications.html"'), 1, page_name)
             self.assertNotIn('href="data-code.html"', navigation.group(1), page_name)
@@ -123,39 +137,38 @@ class EnglishSiteContractTests(unittest.TestCase):
         self.assertNotIn("3279325045@qq.com", content)
 
     def test_pages_use_the_current_logo_favicon(self):
-        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
-        self.assertIn("assets/cbio-lab-logo.png", styles)
         for page_name in PAGES:
             content = (ROOT / page_name).read_text(encoding="utf-8")
             self.assertIn("assets/cbio-lab-favicon.png", content, page_name)
 
-    def test_news_and_media_page_includes_all_three_stories(self):
+    def test_news_and_media_preserve_stories_and_video_links(self):
         news = (ROOT / "news.html").read_text(encoding="utf-8")
-        cards = re.findall(r'<article\b[^>]*>.*?</article>', news, re.DOTALL)
-        self.assertEqual(len(cards), 3)
-        self.assertIn("Painting the Missing Genes", cards[0])
-        self.assertIn('href="https://communities.springernature.com/posts/', cards[0])
-        self.assertIn('id="evo-2"', cards[1])
-        self.assertIn('src="assets/evo2-bilibili-cover.jpg"', cards[1])
-        self.assertIn('href="media-talk.html"', cards[1])
-        self.assertIn('id="lab-update"', cards[2])
-        self.assertIn("CBIO Lab is taking shape", cards[2])
-
-    def test_news_and_media_is_the_single_navigation_entry(self):
-        for page_name in PAGES:
-            content = (ROOT / page_name).read_text(encoding="utf-8")
-            for label in ("Main navigation", "Explore"):
-                navigation = re.search(rf'<nav[^>]*aria-label="{label}"[^>]*>(.*?)</nav>', content, re.DOTALL)
-                self.assertIsNotNone(navigation, page_name)
-                self.assertEqual(navigation.group(1).count('href="news.html">News &amp; Media</a>'), 1, page_name)
-                self.assertNotIn('href="media.html"', navigation.group(1), page_name)
-
-    def test_old_media_url_and_video_back_link_target_the_video_card(self):
-        legacy = (ROOT / "media.html").read_text(encoding="utf-8")
+        media = (ROOT / "media.html").read_text(encoding="utf-8")
         detail = (ROOT / "media-talk.html").read_text(encoding="utf-8")
-        self.assertRegex(legacy, r'<meta\s+http-equiv="refresh"\s+content="0;\s*url=news\.html#evo-2">')
-        self.assertIn('href="news.html#evo-2"', legacy)
-        self.assertIn('class="media-back" href="news.html#evo-2"', detail)
+        self.assertIn("Painting the Missing Genes", news)
+        self.assertIn('href="https://communities.springernature.com/posts/', news)
+        self.assertIn('id="lab-update"', news)
+        self.assertIn("CBIO Lab is taking shape", news)
+        self.assertNotIn('id="evo-2"', news)
+        self.assertIn('id="evo-2"', media)
+        self.assertIn('src="assets/evo2-bilibili-cover.jpg"', media)
+        self.assertIn('href="media-talk.html"', media)
+        self.assertIn('href="media.html#evo-2"', detail)
+        self.assertIn("media.html", (ROOT / "navigation.js").read_text(encoding="utf-8"))
+
+    def test_news_and_media_are_separate_navigation_entries(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            for region in ("header", "footer"):
+                content = html.split(f"<{region}", 1)[1].split(f"</{region}>", 1)[0]
+                for page in ("news", "media"):
+                    self.assertEqual(content.count(f'href="{page}.html"'), 1, name)
+
+    def test_cover_art_and_contact_photo(self):
+        for name in ("index.html", "contact.html"):
+            self.assertIn('src="images/ustc-gate.jpg"', (ROOT / name).read_text(encoding="utf-8"))
+        for name in ("news.html", "media.html"):
+            self.assertIn('class="atmosphere"', (ROOT / name).read_text(encoding="utf-8"))
 
     def test_media_talk_embeds_the_requested_bilibili_video(self):
         detail = (ROOT / "media-talk.html").read_text(encoding="utf-8")
@@ -166,8 +179,10 @@ class EnglishSiteContractTests(unittest.TestCase):
     def test_pages_use_the_shared_footer(self):
         for page_name in PAGES:
             content = (ROOT / page_name).read_text(encoding="utf-8")
-            self.assertIn('class="site-footer"', content, page_name)
-            self.assertIn('class="footer-links"', content, page_name)
+            self.assertIn('class="ending-footer ending-cbio"', content, page_name)
+            self.assertIn('class="ending-links"', content, page_name)
+            self.assertNotIn('id="source-notes"', content, page_name)
+            self.assertNotIn("<summary>", content.split("<footer", 1)[1], page_name)
             self.assertIn('src="assets/cbio-lab-logo.png"', content, page_name)
 
 
