@@ -167,11 +167,11 @@ class BilingualSiteTests(unittest.TestCase):
         self.assertIn('href="https://communities.springernature.com/posts/', news)
         self.assertIn('id="lab-update"', news)
         self.assertIn("CBIO Lab is taking shape", news)
-        self.assertNotIn('id="evo-2"', news)
-        self.assertIn('id="evo-2"', media)
-        self.assertIn('src="assets/evo2-bilibili-cover.jpg"', media)
+        self.assertNotIn('id="alphagenome-2"', news)
+        self.assertIn('id="alphagenome-2"', media)
+        self.assertIn('src="assets/alphagenome2-bilibili-cover.webp"', media)
         self.assertIn('href="media-talk.html"', media)
-        self.assertIn('href="media.html#evo-2"', detail)
+        self.assertIn('href="media.html#alphagenome-2"', detail)
         self.assertIn("media.html", (ROOT / "navigation.js").read_text(encoding="utf-8"))
 
     def test_news_and_media_are_separate_navigation_entries(self):
@@ -188,40 +188,22 @@ class BilingualSiteTests(unittest.TestCase):
         for name in ("news.html", "media.html"):
             self.assertIn('class="atmosphere"', (ROOT / name).read_text(encoding="utf-8"))
 
-    def test_media_library_has_ordered_unique_recordings(self):
+    def test_media_keeps_only_alphagenome_2(self):
         media = (ROOT / "media.html").read_text(encoding="utf-8")
-        catalog = (ROOT / "media-talk.js").read_text(encoding="utf-8")
         zh = (ROOT / "zh.js").read_text(encoding="utf-8")
-        cards = re.findall(r'<article class="screening" id="([^"]+)">(.*?)</article>', media, re.S)
-        self.assertGreaterEqual(len(cards), 20)
-        dates = []
-        for idx, (slug, card) in enumerate(cards):
-            number = len(cards) - idx
-            self.assertIn(f"#{number:02} ", card)
-            if number == 15:
-                self.assertIn("Seminar #15", card)
-            expected_href = "media-talk.html" if slug == "evo-2" else f"media-talk.html#{slug}"
-            self.assertIn(f'href="{expected_href}"', card)
-            match = re.search(r'<time datetime="([\d-]+)">([^<]+)</time>', card)
-            dates.append(match[1])
-            self.assertRegex(match[2], r"^[A-Z][a-z]+ \d{1,2}, \d{4}$")
-            self.assertIn(f'"{match[2]}":', zh)
-            self.assertTrue((ROOT / re.search(r'<img src="([^"]+)"', card)[1]).is_file())
-            self.assertIn(f"'{slug}': {{", catalog)
-        self.assertEqual(dates, sorted(dates, reverse=True))
-        videos = re.findall(r"bvid: '(BV\w{10})'", catalog)
-        self.assertEqual(len(set(videos)), len(cards))
-        for field in ("byline", "title", "pageTitle", "description", "summary", "sectionLabel", "playLabel", "iframeTitle"):
-            for value in re.findall(rf"{field}: '([^']+)'", catalog):
-                with self.subTest(field=field, value=value):
-                    self.assertIn(f'"{value}":', zh)
+        cards = re.findall(r'<section class="screening" id="([^"]+)"', media)
+        self.assertEqual(cards, ["alphagenome-2"])
+        self.assertFalse((ROOT / "media-talk.js").exists())
+        self.assertFalse((ROOT / "assets" / "media").exists())
+        match = re.search(r'<time datetime="([\d-]+)">([^<]+)</time>', media)
+        self.assertIsNotNone(match)
+        self.assertIn(f'"{match[2]}":', zh)
 
     def test_media_talk_embeds_the_requested_bilibili_video(self):
         detail = (ROOT / "media-talk.html").read_text(encoding="utf-8")
         self.assertIn('class="video-frame"', detail)
-        self.assertIn("bvid=BV1b6b66uEZM", detail)
-        self.assertIn("Evo 2: Genome Modeling and Design across the Tree of Life", detail)
-        self.assertLess(detail.index('src="media-talk.js'), detail.index('src="i18n.js'))
+        self.assertIn("bvid=BV11oUPz8EUs", detail)
+        self.assertIn("AlphaGenome 2: Predicting Gene Regulation and Variant Effects across Cell States", detail)
 
     def test_pages_use_the_shared_footer(self):
         for page_name in PAGES:
