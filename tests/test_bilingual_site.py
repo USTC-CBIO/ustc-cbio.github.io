@@ -188,6 +188,21 @@ class BilingualSiteTests(unittest.TestCase):
         for name in ("news.html", "media.html"):
             self.assertIn('class="atmosphere"', (ROOT / name).read_text(encoding="utf-8"))
 
+    def test_media_library_has_ordered_unique_recordings(self):
+        media = (ROOT / "media.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<article id="[^"]+">(.*?)</article>', media, re.S)
+        self.assertGreaterEqual(len(cards), 20)
+        videos, dates = [], []
+        for number, card in enumerate(cards, 1):
+            self.assertIn(f"#{number:02} ", card)
+            if number == 15:
+                self.assertIn("Seminar #15", card)
+            videos.append(re.search(r'https://www\.bilibili\.com/video/(BV\w{10})/', card)[1])
+            dates.append(re.search(r'<time datetime="([\d-]+)"', card)[1])
+            self.assertTrue((ROOT / re.search(r'<img src="([^"]+)"', card)[1]).is_file())
+        self.assertEqual(len(set(videos)), len(cards))
+        self.assertEqual(dates, sorted(dates))
+
     def test_media_talk_embeds_the_requested_bilibili_video(self):
         detail = (ROOT / "media-talk.html").read_text(encoding="utf-8")
         self.assertIn('class="video-frame"', detail)
