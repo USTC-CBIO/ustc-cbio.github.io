@@ -167,11 +167,11 @@ class BilingualSiteTests(unittest.TestCase):
         self.assertIn('href="https://communities.springernature.com/posts/', news)
         self.assertIn('id="lab-update"', news)
         self.assertIn("CBIO Lab is taking shape", news)
-        self.assertNotIn('id="alphagenome-2"', news)
-        self.assertIn('id="alphagenome-2"', media)
-        self.assertIn('src="assets/alphagenome2-bilibili-cover.webp"', media)
+        self.assertNotIn('id="evo-2"', news)
+        self.assertIn('id="evo-2"', media)
+        self.assertIn('src="assets/evo2-bilibili-cover.jpg"', media)
         self.assertIn('href="media-talk.html"', media)
-        self.assertIn('href="media.html#alphagenome-2"', detail)
+        self.assertIn('href="media.html#evo-2"', detail)
         self.assertIn("media.html", (ROOT / "navigation.js").read_text(encoding="utf-8"))
 
     def test_news_and_media_are_separate_navigation_entries(self):
@@ -188,11 +188,11 @@ class BilingualSiteTests(unittest.TestCase):
         for name in ("news.html", "media.html"):
             self.assertIn('class="atmosphere"', (ROOT / name).read_text(encoding="utf-8"))
 
-    def test_media_keeps_only_alphagenome_2(self):
+    def test_media_keeps_only_evo_2(self):
         media = (ROOT / "media.html").read_text(encoding="utf-8")
         zh = (ROOT / "zh.js").read_text(encoding="utf-8")
         cards = re.findall(r'<section class="screening" id="([^"]+)"', media)
-        self.assertEqual(cards, ["alphagenome-2"])
+        self.assertEqual(cards, ["evo-2"])
         self.assertFalse((ROOT / "media-talk.js").exists())
         self.assertFalse((ROOT / "assets" / "media").exists())
         match = re.search(r'<time datetime="([\d-]+)">([^<]+)</time>', media)
@@ -202,8 +202,8 @@ class BilingualSiteTests(unittest.TestCase):
     def test_media_talk_embeds_the_requested_bilibili_video(self):
         detail = (ROOT / "media-talk.html").read_text(encoding="utf-8")
         self.assertIn('class="video-frame"', detail)
-        self.assertIn("bvid=BV11oUPz8EUs", detail)
-        self.assertIn("AlphaGenome 2: Predicting Gene Regulation and Variant Effects across Cell States", detail)
+        self.assertIn("bvid=BV1b6b66uEZM", detail)
+        self.assertIn("Evo 2: Genome Modeling and Design across the Tree of Life", detail)
 
     def test_pages_use_the_shared_footer(self):
         for page_name in PAGES:

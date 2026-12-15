@@ -2,7 +2,7 @@
   'use strict';
   const $=s=>document.querySelector(s);
   const header=$('header'), toggle=$('.toggle');
-  if(document.body.dataset.page==='news' && ['#alphagenome-2','#media'].includes(location.hash)){
+  if(document.body.dataset.page==='news' && ['#evo-2','#media'].includes(location.hash)){
     location.replace('media.html'+location.search+location.hash);
   }
   if(document.documentElement.dataset.edition==='lab'){
