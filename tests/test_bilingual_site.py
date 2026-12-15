@@ -190,24 +190,35 @@ class BilingualSiteTests(unittest.TestCase):
 
     def test_media_library_has_ordered_unique_recordings(self):
         media = (ROOT / "media.html").read_text(encoding="utf-8")
-        cards = re.findall(r'<article id="[^"]+">(.*?)</article>', media, re.S)
+        catalog = (ROOT / "media-talk.js").read_text(encoding="utf-8")
+        zh = (ROOT / "zh.js").read_text(encoding="utf-8")
+        cards = re.findall(r'<article class="screening" id="([^"]+)">(.*?)</article>', media, re.S)
         self.assertGreaterEqual(len(cards), 20)
-        videos, dates = [], []
-        for number, card in enumerate(cards, 1):
+        dates = []
+        for idx, (slug, card) in enumerate(cards):
+            number = len(cards) - idx
             self.assertIn(f"#{number:02} ", card)
             if number == 15:
                 self.assertIn("Seminar #15", card)
-            videos.append(re.search(r'https://www\.bilibili\.com/video/(BV\w{10})/', card)[1])
+            expected_href = "media-talk.html" if slug == "evo-2" else f"media-talk.html#{slug}"
+            self.assertIn(f'href="{expected_href}"', card)
             dates.append(re.search(r'<time datetime="([\d-]+)"', card)[1])
             self.assertTrue((ROOT / re.search(r'<img src="([^"]+)"', card)[1]).is_file())
+            self.assertIn(f"'{slug}': {{", catalog)
+        self.assertEqual(dates, sorted(dates, reverse=True))
+        videos = re.findall(r"bvid: '(BV\w{10})'", catalog)
         self.assertEqual(len(set(videos)), len(cards))
-        self.assertEqual(dates, sorted(dates))
+        for field in ("byline", "title", "pageTitle", "description", "summary", "sectionLabel", "playLabel", "iframeTitle"):
+            for value in re.findall(rf"{field}: '([^']+)'", catalog):
+                with self.subTest(field=field, value=value):
+                    self.assertIn(f'"{value}":', zh)
 
     def test_media_talk_embeds_the_requested_bilibili_video(self):
         detail = (ROOT / "media-talk.html").read_text(encoding="utf-8")
         self.assertIn('class="video-frame"', detail)
         self.assertIn("bvid=BV1b6b66uEZM", detail)
         self.assertIn("Evo 2: Genome Modeling and Design across the Tree of Life", detail)
+        self.assertLess(detail.index('src="media-talk.js'), detail.index('src="i18n.js'))
 
     def test_pages_use_the_shared_footer(self):
         for page_name in PAGES:
