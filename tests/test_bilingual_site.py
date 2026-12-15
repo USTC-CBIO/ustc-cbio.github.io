@@ -202,7 +202,10 @@ class BilingualSiteTests(unittest.TestCase):
                 self.assertIn("Seminar #15", card)
             expected_href = "media-talk.html" if slug == "evo-2" else f"media-talk.html#{slug}"
             self.assertIn(f'href="{expected_href}"', card)
-            dates.append(re.search(r'<time datetime="([\d-]+)"', card)[1])
+            match = re.search(r'<time datetime="([\d-]+)">([^<]+)</time>', card)
+            dates.append(match[1])
+            self.assertRegex(match[2], r"^[A-Z][a-z]+ \d{1,2}, \d{4}$")
+            self.assertIn(f'"{match[2]}":', zh)
             self.assertTrue((ROOT / re.search(r'<img src="([^"]+)"', card)[1]).is_file())
             self.assertIn(f"'{slug}': {{", catalog)
         self.assertEqual(dates, sorted(dates, reverse=True))
