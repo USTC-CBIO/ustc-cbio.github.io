@@ -169,13 +169,18 @@ figcaption i:after {height:11px;top:-4px;border-radius:6px;width:11px;background
 .home-journal a:hover h3,.home-portraits a:hover {color:var(--action)}
 .home-journal {display:grid;gap:clamp(15px,2.1vw,36px);grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-team {padding-block:clamp(70px,8vw,155px);background:#e5f2f1}
-.journal-art {background:#fff;display:block;position:relative;aspect-ratio:16/9;overflow:hidden;margin-bottom:22px}
+.journal-art {
+  background:#fff;display:block;position:relative;aspect-ratio:16/9;overflow:hidden;
+  border-radius:clamp(14px,1.4vw,22px);margin-bottom:22px
+}
+.journal-art::before {
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #1242581a;pointer-events:none;z-index:1
+}
 .journal-art img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .home-journal a[href="news.html#lab-update"] img {object-position:50% 42%}
-.journal-video .journal-art {display:grid;place-items:center;background:#dcecf1}
-.journal-video img {width:86%;height:auto;box-shadow:0 3px 18px #07314620}
 .journal-video .journal-art::after {
-  content:"";position:absolute;right:5%;bottom:8%;width:clamp(36px,3.3vw,50px);aspect-ratio:1;border-radius:50%;
+  content:"";position:absolute;right:5%;bottom:8%;width:clamp(36px,3.3vw,50px);aspect-ratio:1;border-radius:50%;z-index:2;
   background:#0a4153 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' d='M5 2 18 10 5 18Z'/%3E%3C/svg%3E") 52% center/42% no-repeat
 }
 .home-journal a:hover img {transform:scale(1.05)}
